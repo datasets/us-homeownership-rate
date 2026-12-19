@@ -1,0 +1,167 @@
+{
+  "name": "us-homeownership-rate",
+  "title": "US Homeownership and Vacancy Rates, Quarterly since 1956",
+  "description": "65.5% of American households owned their home in the third quarter of 2026, down from a peak of 69.2% in 2004 and close to the 63% to 66% of the 1960s to early 1990s. The rental vacancy rate rose to 7.6%, the highest since 2014. Homeownership rates every quarter since 1964 and rental and homeowner vacancy rates since 1956, for the US and its four regions, from the US Census Bureau. Updated quarterly.",
+  "keywords": [
+    "homeownership",
+    "housing",
+    "rental vacancy",
+    "home ownership rate",
+    "Census",
+    "housing vacancy survey",
+    "united states"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "path": "https://www.census.gov/about/policies/citation.html",
+      "title": "Public domain (work of the US federal government, 17 USC 105); Census asks to be cited"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Census Bureau, Current Population Survey/Housing Vacancy Survey, historical tables 1, 2 and 14",
+      "path": "https://www.census.gov/housing/hvs/data/histtabs.html"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "quarterly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 200,
+    "gate": {
+      "resources": {
+        "us-homeownership-rate": {
+          "key": [
+            "quarter",
+            "region"
+          ],
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "us-homeownership-rate",
+      "path": "data/us-homeownership-rate.csv",
+      "title": "US homeownership, rental vacancy and homeowner vacancy rates by region, each quarter since 1956",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "quarter",
+          "region"
+        ],
+        "fields": [
+          {
+            "name": "quarter",
+            "type": "string",
+            "description": "Quarter, written YYYY-Qn."
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "description": "United States, or one of the four Census regions: Northeast, Midwest, South, West."
+          },
+          {
+            "name": "homeownership_rate",
+            "type": "number",
+            "description": "Share of occupied housing units (households) that are owner-occupied. Per cent. From 1964."
+          },
+          {
+            "name": "rental_vacancy_rate",
+            "type": "number",
+            "description": "Share of rental housing that is vacant and for rent. Per cent."
+          },
+          {
+            "name": "homeowner_vacancy_rate",
+            "type": "number",
+            "description": "Share of homeowner housing that is vacant and for sale. Per cent."
+          },
+          {
+            "name": "partial_quarter",
+            "type": "boolean",
+            "description": "true for the fourth quarter of 2025, when the survey was not run in October because of a lapse in federal funding, so the figures rest on November and December only."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "homeownership",
+      "title": "US homeownership peaked at 69% in 2004 and is back to about 65%",
+      "description": "Share of US households that own their home, per cent, each quarter since 1964 (US Census Bureau, CPS/HVS). Not seasonally adjusted.",
+      "resources": [
+        "us-homeownership-rate"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": "datum.region == 'United States' && datum.homeownership_rate !== '' && datum.homeownership_rate !== null"
+          },
+          {
+            "calculate": "toNumber(substring(datum.quarter,0,4)) + (toNumber(substring(datum.quarter,6,7)) - 1) / 4",
+            "as": "t"
+          },
+          {
+            "calculate": "toNumber(datum.homeownership_rate)",
+            "as": "rate"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 1.8,
+          "color": "#111827"
+        },
+        "encoding": {
+          "x": {
+            "field": "t",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                1964,
+                2027
+              ]
+            },
+            "axis": {
+              "title": null,
+              "format": "d",
+              "tickCount": 12
+            }
+          },
+          "y": {
+            "field": "rate",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                60,
+                70
+              ]
+            },
+            "axis": {
+              "title": "Households that own their home (%)"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "quarter",
+              "title": "Quarter"
+            },
+            {
+              "field": "rate",
+              "type": "quantitative",
+              "format": ".1f",
+              "title": "Homeownership rate (%)"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
