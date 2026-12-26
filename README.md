@@ -1,4 +1,4 @@
-65.5% of American households owned their home in the third quarter of 2026. That is down from a peak of 69.2% in 2004, at the height of the housing bubble, and close to the 63% to 66% range of the 1960s to the early 1990s. Meanwhile 7.6% of rental homes stood empty, the highest rental vacancy rate since 2014. This dataset gives the homeownership rate and the rental and homeowner vacancy rates for the US and its four regions, every quarter since 1956, from the US Census Bureau.
+65.5% of American households owned their home in the third quarter of 2026. That is down from a peak of 69.2% in 2004, at the height of the housing bubble, and close to the 63% to 66% range of the 1960s to the early 1990s. Meanwhile 7.6% of rental homes stood empty, the highest rental vacancy rate since 2014. This dataset gives the homeownership rate every quarter since 1964, and the rental and homeowner vacancy rates since 1956, for the US and its four regions, from the US Census Bureau.
 
 ## What stands out
 
